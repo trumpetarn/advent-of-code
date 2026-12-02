@@ -61,9 +61,6 @@ def setup_parser():
         action="store_true",
         help="For testing and see what would have cahnged",
     )
-    parser.add_argument(
-        "-tf", "--test-files", action="store_true", help="Create empty test-files"
-    )
     return parser.parse_args()
 
 
@@ -131,17 +128,17 @@ def main():
                 f = open(loc + filename, "w+")
                 f.write(file)
 
-    if args.test_files:
-        in_file = "{}/inputs/day{:02d}.in".format(y, args.day)
-        dbg_file = "{}/inputs/day{:02d}.example".format(y, args.day)
-        if not os.path.exists(in_file) and not args.dry_run:
-            f = open(in_file, "w+")
-            f.write("\n")
-        if not os.path.exists(dbg_file) and not args.dry_run:
-            f = open(dbg_file, "w+")
-            f.write("\n")
-        if args.dry_run:
-            print("Creating empty input files")
+    inputs_dir = Path(y) / "inputs"
+    if not inputs_dir.exists():
+        print("Creating:", inputs_dir)
+        if not args.dry_run:
+            inputs_dir.mkdir(parents=True)
+    for ext in ("in", "example"):
+        input_file = inputs_dir / "day{:02d}.{}".format(args.day, ext)
+        if not input_file.exists():
+            print("Create", input_file)
+            if not args.dry_run:
+                input_file.touch()
 
     if args.dry_run:
         if file == "":
