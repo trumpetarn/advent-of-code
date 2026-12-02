@@ -6,6 +6,9 @@ import os
 from string import Template
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parent.parent
+TEMPLATES = ROOT / "templates"
+
 
 def generate(s, temp_file):
     f = Path(temp_file).read_text()
@@ -70,7 +73,7 @@ def main():
 
     print(args)
 
-    y = "./{}".format(args.year)
+    y = str(ROOT / str(args.year))
     loc = "{}/day{:02d}/".format(y, args.day)
     if args.lang == "py":
         loc = "{}/".format(y)
@@ -98,7 +101,7 @@ def main():
         filename = "day{:02d}.go".format(args.day)
         if not os.path.exists(loc + filename):
             print("Create", loc + filename)
-            file = generate(substitutes, "./templates/dayXX.go")
+            file = generate(substitutes, TEMPLATES / "dayXX.go")
             if not args.dry_run:
                 f = open(loc + filename, "w+")
                 f.write(file)
@@ -106,7 +109,7 @@ def main():
         filename = "day{:02d}.py".format(args.day)
         if not os.path.exists(loc + filename):
             print("Create", loc + filename)
-            file = generate(substitutes, "./templates/dayXX.py")
+            file = generate(substitutes, TEMPLATES / "dayXX.py")
             if not args.dry_run:
                 f = open(loc + filename, "w+")
                 f.write(file)
@@ -114,7 +117,7 @@ def main():
         filename = "day{:02d}.cpp".format(args.day)
         if not os.path.exists(loc + filename):
             print("Create", loc + filename)
-            file = generate(substitutes, "./templates/dayXX.cpp")
+            file = generate(substitutes, TEMPLATES / "dayXX.cpp")
             if not args.dry_run:
                 f = open(loc + filename, "w+")
                 f.write(file)

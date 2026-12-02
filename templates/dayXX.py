@@ -6,23 +6,25 @@ from typing import List, Tuple, Dict, Set, Optional
 from pathlib import Path
 
 
-def read_input(file_path: str = "$input_file") -> List[str]:
-    f = Path(file_path).read_text().strip().split("\n")
-    return f
+INPUT_FILE = Path(__file__).resolve().parent / "$input_file"
 
 
-def star1(input):
+def read_input(file_path: Path = INPUT_FILE) -> List[str]:
+    return Path(file_path).read_text().strip().split("\n")
+
+
+def star1(inp):
     return 0
 
 
-def star2(input):
+def star2(inp):
     return 0
 
 
 def main():
-    input = read_input()
-    ans1 = star1(input)
-    ans2 = star2(input)
+    inp = read_input()
+    ans1 = star1(inp)
+    ans2 = star2(inp)
     print("Star 1:", ans1)
     print("Star 2:", ans2)
 
